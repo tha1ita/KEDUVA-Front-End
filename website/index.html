@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEDUVA - Beranda</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home"><div class="wrap">
+  <div class="top"><div class="brand"><img class="logo" src="foto/logo-pemkab.png" alt="Logo Pemkab Sidoarjo">KEDUVA</div>
+    <div class="who"><a class="btn b-p" href="login.html">Masuk</a></div></div>
+
+  <section class="hero" id="profil">
+    <small>Profil Desa</small><h1>Desa Kedungrejo</h1>
+    <p class="tagline">Desa yang melayani dengan cepat, transparan, dan dekat dengan warga.</p>
+    <p id="pdesc"></p>
+    <ul class="facts" id="pfacts"></ul>
+    <div class="btns"><a class="btn b-p" href="#chatbot">Tanya chatbot</a><a class="btn b-g" href="login.html">Lacak surat</a></div>
+  </section>
+
+  <div class="card cek">
+    <div><h2>Cek status surat</h2>
+    <p class="mut" style="margin:0">Masuk dengan nama dan NIK untuk melihat posisi surat yang kamu ajukan.</p></div>
+    <a class="btn b-p" href="login.html">Masuk untuk lacak surat</a>
+  </div>
+
+  <section class="sec" id="chatbot">
+    <h2>Chatbot Desa</h2>
+    <p class="mut" style="margin:-6px 0 16px">Tanya layanan atau SOP pengajuan surat kapan saja, tanpa perlu masuk.</p>
+    <div class="card chat">
+      <div class="msgs" id="msgs" aria-live="polite"><div class="m bot">Halo! Mau tanya apa soal layanan atau SOP Desa Kedungrejo?</div></div>
+      <div class="chips"><button onclick="tanya('Syarat surat domisili')">Syarat surat domisili</button><button onclick="tanya('Jam layanan kantor desa')">Jam layanan</button><button onclick="tanya('Berapa lama surat selesai?')">Berapa lama selesai?</button><button onclick="tanya('SOP pengajuan surat')">SOP pengajuan surat</button></div>
+      <form class="say" onsubmit="return kirim(event)"><input id="q" placeholder="Tulis pertanyaan..." aria-label="Pertanyaan"><button class="btn b-i" type="submit">Kirim</button></form>
+      <div class="wa hide" id="wa"><a class="btn b-p" id="walink" href="#" target="_blank" rel="noopener">Lanjut ke WhatsApp desa</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="pengaduan">
+    <div class="card">
+      <h2>Layanan Pengaduan</h2>
+      <p class="mut" style="margin:-6px 0 6px">Sampaikan keluhan atau masukan. Pengaduan langsung diterima staf desa.</p>
+      <form onsubmit="return adu(event)">
+        <label for="an">Nama pelapor (boleh dikosongkan)</label><input id="an" autocomplete="name" placeholder="Nama kamu">
+        <label for="at">Nomor telepon <span style="color:#c0392b">*</span></label><input id="at" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890">
+        <label for="ak">Alamat kejadian <span style="color:#c0392b">*</span></label><input id="ak" autocomplete="street-address" placeholder="Contoh: RT 02 RW 01, Dusun Krajan">
+        <label for="ai">Isi pengaduan <span style="color:#c0392b">*</span></label><textarea id="ai" rows="4" placeholder="Ceritakan keluhan atau masukan kamu"></textarea>
+        <div class="err" id="ae" role="alert"></div>
+        <button class="btn b-p" type="submit" style="margin-top:6px">Kirim pengaduan</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="ulasan">
+    <h2>Ulasan Warga</h2>
+    <p class="mut" style="margin:-6px 0 16px">Penilaian warga terhadap layanan Desa Kedungrejo.</p>
+    <div class="card">
+      <div id="ulist"></div>
+    </div>
+  </section>
+</div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <div class="sf-grid">
+      <div>
+        <div class="sf-brand">KEDUVA</div>
+        <p class="sf-desc">Portal layanan administrasi surat, chatbot informasi, layanan pengaduan, dan ulasan warga Desa Kedungrejo, Kecamatan Waru, Kabupaten Sidoarjo.</p>
+        <span class="sf-pill">Cepat, Transparan &amp; Dekat Warga</span>
+      </div>
+      <div>
+        <h3>Informasi Layanan</h3>
+        <ul class="sf-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Kantor Desa Kedungrejo, Kec. Waru, Kab. Sidoarjo</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Senin &ndash; Jumat, 08.00 &ndash; 15.00 WIB</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Tutup pada Sabtu, Minggu &amp; Hari Libur Nasional</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-bot">
+      <p class="sf-copy">&copy; 2026 Pemerintah Desa Kedungrejo, Kec. Waru, Sidoarjo. Platform KEDUVA.</p>
+      <nav class="sf-links" aria-label="Navigasi footer">
+        <a href="#profil">Profil Desa</a>
+        <a href="#chatbot">Chatbot</a>
+        <a href="#pengaduan">Pengaduan</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="login.html">Lacak Surat</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</div>
+<div class="toast hide" id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="chat.js"></script>
+<script src="beranda.js"></script>
+<script src="api.js"></script>
+<script src="chat_rag.js"></script>
+</body>
+</html>

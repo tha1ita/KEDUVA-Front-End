@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>KEDUVA - Masuk</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="login">
+
+  <div class="lside">
+
+    <div class="brand">
+      <img class="logo" src="foto/logo-pemkab.png" alt="Logo Pemkab Sidoarjo">
+      KEDUVA
+    </div>
+
+    <div>
+      <h1>Surat diurus, statusnya bisa dipantau</h1>
+      <p>Warga cek posisi surat dari rumah. Staf desa update status langsung dari satu tempat.</p>
+    </div>
+
+    <small>Kecamatan Waru, Kabupaten Sidoarjo</small>
+
+  </div>
+
+
+  <div class="lform">
+    <div class="lbox">
+
+      <h2>Masuk</h2>
+
+      <p class="mut" style="font-size:13px;margin:0 0 18px">
+        Silakan masuk menggunakan data identitas yang telah terdaftar untuk mengakses layanan KEDUVA.
+      </p>
+
+      <form id="lf" onsubmit="return masuk(event)">
+
+        <label for="u">Nama Lengkap / Username</label>
+
+        <input
+          id="u"
+          type="text"
+          autocomplete="username"
+          placeholder="Masukkan nama atau username"
+          required
+        >
+
+
+        <label for="pw">NIK / Kata Sandi</label>
+
+        <div style="display:flex;gap:8px;align-items:center">
+
+          <input
+            id="pw"
+            type="password"
+            maxlength="16"
+            autocomplete="current-password"
+            placeholder="Masukkan data login"
+            required
+            style="flex:1;min-width:0"
+          >
+          <button
+            type="button"
+            class="btn b-o"
+            id="togglePw"
+            onclick="lihatKataSandi()"
+            aria-label="Lihat kata sandi"
+            style="padding:12px;width:52px;height:52px;display:flex;align-items:center;justify-content:center"
+          >
+            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg"
+                width="22" height="22" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+
+        </div>
+
+        <div class="err" id="err" role="alert" aria-live="polite"></div>
+
+        <button
+          class="btn b-p"
+          id="lb"
+          style="width:100%;margin-top:6px"
+          type="submit"
+        >
+          Masuk
+        </button>
+
+      </form>
+
+
+      <p
+        class="mut"
+        style="font-size:13px;margin-top:16px"
+        id="demo"
+      >
+        Pastikan data yang dimasukkan sudah benar dan sesuai dengan data yang terdaftar.
+      </p>
+
+      <p style="font-size:13px;margin:10px 0 0">
+        <a href="index.html">&larr; Kembali ke beranda</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="toast hide" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="login.js"></script>
+<script src="api-panel.js"></script>
+
+</body>
+</html>

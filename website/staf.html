@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEDUVA - Staf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="staf"><div class="wrap">
+  <div class="top"><div class="brand"><img class="logo" src="foto/logo-pemkab.png" alt="Logo Pemkab Sidoarjo">KEDUVA</div>
+    <div class="who">
+      <div class="prof">
+        <button type="button" class="avatar" id="av" aria-label="Menu profil" aria-haspopup="true" aria-expanded="false"><span id="avi">S</span></button>
+        <div class="pmenu hide" id="pm" role="menu">
+          <div class="pnm"><b id="sn"></b><small class="mut">Staf Desa</small></div>
+          <button type="button" role="menuitem" onclick="bukaProfil('nama')">Ubah nama</button>
+          <button type="button" role="menuitem" onclick="bukaProfil('sandi')">Ubah kata sandi</button>
+        </div>
+      </div>
+      <button class="btn b-o" onclick="keluar()">Keluar</button></div></div>
+  <div class="welcome"><div><small>Panel Staf Desa</small><h1>Kelola surat warga</h1><p>Perbarui status surat supaya warga selalu tahu posisinya.</p></div></div>
+  <div class="tabs" id="st"><button class="on" data-v="s-data">Daftar surat</button><button data-v="s-baru">Surat baru</button><button data-v="s-aduan">Pengaduan <span id="cn"></span></button><button data-v="s-ulasan">Ulasan <span id="cu"></span></button><button data-v="s-ambil">Sudah diambil</button></div>
+
+  <div class="sv" id="s-data">
+        <div class="stats"><div class="card"><b id="c1">0</b><span>Sedang diproses</span></div><div class="card"><b id="c2">0</b><span>Siap diambil</span></div><div class="card"><b id="c3">0</b><span>Sudah diambil</span></div></div>
+    <div class="grid" style="grid-template-columns:1fr;align-items:start">
+      <div class="card"><div class="tools"><input id="fs" placeholder="Cari nomor, nama, atau NIK" aria-label="Cari surat" oninput="hal=1;tabel()"></div>
+        <div class="scroll"><table><thead><tr><th>Nomor</th><th>Pemohon</th><th>Jenis</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tb"></tbody></table></div>
+        <div class="meta" id="pg" style="margin-top:12px"></div></div>
+    </div>
+  </div>
+
+  <div class="sv hide" id="s-baru"><div class="card">
+    <h2>Catat surat baru</h2>
+    <form onsubmit="return tambah(event)">
+      <label for="nn">Nomor surat</label><input id="nn" placeholder="Nomor surat dari desa" autocomplete="off">
+      <label for="np">Nama pemohon</label><input id="np" placeholder="Nama sesuai KTP">
+      <label for="nk">NIK pemohon <span class="mut" style="font-weight:500">(satu NIK = satu orang)</span></label><input id="nk" inputmode="numeric" maxlength="16" placeholder="16 digit NIK" autocomplete="off">
+      <small class="mut" id="nh" style="display:block;margin-top:6px;min-height:18px"></small>
+      <label for="nj">Jenis surat</label>
+      <select id="nj" onchange="$('nl').classList.toggle('hide',this.value!=='Lainnya');if(this.value==='Lainnya')$('nl').focus()">
+        <option>Surat Keterangan Domisili</option>
+        <option>Surat Pengantar SKCK</option>
+        <option>Surat Keterangan Usaha</option>
+        <option>Surat Keterangan Tidak Mampu</option>
+        <option>Lainnya</option>
+      </select>
+      <input id="nl" class="hide" maxlength="100" placeholder="Ketik jenis surat, mis. Surat Keterangan Belum Menikah" autocomplete="off" style="margin-top:8px">
+      <div class="err" id="e2" role="alert"></div>
+      <button class="btn b-p" type="submit" style="margin-top:6px">Simpan surat</button>
+    </form>
+  </div></div>
+
+  <div class="sv hide" id="s-aduan"><div class="card">
+    <h2>Pengaduan warga</h2>
+    <div id="al"></div>
+  </div></div>
+
+  <div class="sv hide" id="s-ulasan">
+    <div class="card">
+      <h2>Ulasan warga</h2>
+      <p class="mut" id="ur" style="margin:-6px 0 12px"></p>
+      <div class="tools"><select id="fu" aria-label="Filter bintang" onchange="ulasan()">
+          <option value="">Semua bintang</option>
+          <option value="5">5 bintang</option>
+          <option value="4">4 bintang</option>
+          <option value="3">3 bintang</option>
+          <option value="2">2 bintang</option>
+          <option value="1">1 bintang</option>
+        </select></div>
+      <div id="ul"></div>
+    </div>
+  </div>
+
+  <div class="sv hide" id="s-ambil"><div class="card">
+    <h2>Surat yang sudah diambil</h2>
+    <div class="tools"><input id="fs2" placeholder="Cari nomor, nama, atau NIK" aria-label="Cari surat yang sudah diambil" oninput="hal2=1;tabel()"></div>
+    <div class="scroll"><table><thead><tr><th>Nomor</th><th>Pemohon</th><th>Jenis</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tb2"></tbody></table></div>
+    <div class="meta" id="pg2" style="margin-top:12px"></div>
+  </div></div>
+</div></div>
+
+  <!-- BARU: jendela ubah data surat -->
+  <div class="mdl hide" id="m-surat" role="dialog" aria-modal="true" aria-labelledby="t-surat"><div class="card mbox">
+    <h2 id="t-surat">Ubah data surat</h2>
+    <form onsubmit="return simpanSurat(event)">
+      <label for="es-no">Nomor surat</label><input id="es-no" maxlength="50" autocomplete="off">
+      <label for="es-nama">Nama pemohon</label><input id="es-nama" maxlength="100" autocomplete="off">
+      <small class="mut" style="display:block;margin-top:6px">Kalau NIK tidak diubah, perubahan nama berlaku untuk semua surat atas NIK ini.</small>
+      <label for="es-nik">NIK pemohon</label><input id="es-nik" inputmode="numeric" maxlength="16" autocomplete="off">
+      <label for="es-jenis">Jenis surat</label>
+      <select id="es-jenis" onchange="$('es-lain').classList.toggle('hide',this.value!=='Lainnya');if(this.value==='Lainnya')$('es-lain').focus()"></select>
+      <input id="es-lain" class="hide" maxlength="100" placeholder="Ketik jenis surat" autocomplete="off" style="margin-top:8px">
+      <div class="err" id="es-err" role="alert"></div>
+      <div class="mbtn"><button class="btn b-o" type="button" onclick="tutupProfil()">Batal</button><button class="btn b-p" type="submit">Simpan perubahan</button></div>
+    </form>
+  </div></div>
+
+  <div class="mdl hide" id="m-nama" role="dialog" aria-modal="true" aria-labelledby="t-nama"><div class="card mbox">
+    <h2 id="t-nama">Ubah nama</h2>
+    <form onsubmit="return simpanNama(event)">
+      <label for="pn">Nama</label>
+      <input id="pn" maxlength="100" autocomplete="name" placeholder="Nama yang tampil di panel">
+      <div class="err" id="pe1" role="alert"></div>
+      <div class="mbtn"><button class="btn b-o" type="button" onclick="tutupProfil()">Batal</button><button class="btn b-p" type="submit">Simpan</button></div>
+    </form>
+  </div></div>
+
+  <div class="mdl hide" id="m-sandi" role="dialog" aria-modal="true" aria-labelledby="t-sandi"><div class="card mbox">
+    <h2 id="t-sandi">Ubah kata sandi</h2>
+    <form onsubmit="return simpanSandi(event)">
+      <label for="pl">Kata sandi lama</label>
+      <input id="pl" type="password" autocomplete="current-password">
+      <label for="pb">Kata sandi baru <span class="mut" style="font-weight:500">(minimal 8 karakter)</span></label>
+      <input id="pb" type="password" autocomplete="new-password">
+      <label for="pk">Ulangi kata sandi baru</label>
+      <input id="pk" type="password" autocomplete="new-password">
+      <div class="err" id="pe2" role="alert"></div>
+      <div class="mbtn"><button class="btn b-o" type="button" onclick="tutupProfil()">Batal</button><button class="btn b-p" type="submit">Simpan</button></div>
+    </form>
+  </div></div>
+<div class="toast hide" id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="staf.js"></script>
+<script src="api-panel.js"></script>
+</body>
+</html>

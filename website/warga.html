@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEDUVA - Warga</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="warga"><div class="wrap">
+  <div class="top"><div class="brand"><img class="logo" src="foto/logo-pemkab.png" alt="Logo Pemkab Sidoarjo">KEDUVA</div>
+    <div class="who"><span class="role">Warga</span><span id="wn"></span><button class="btn b-o" onclick="keluar()">Keluar</button></div></div>
+  <div class="welcome"><div><small>Layanan Surat Online</small><h1>Pantau surat Anda kapan saja</h1><p>Cek posisi surat tanpa harus datang ke kantor desa.</p></div></div>
+  <div class="tabs" id="wt"><button class="on" data-v="w-lacak">Lacak surat</button><button data-v="w-ulas">Beri ulasan</button></div>
+
+  <div class="wv" id="w-lacak">
+    <div class="card" id="result"></div>
+  </div>
+
+  <div class="wv hide" id="w-ulas"><div class="card rate">
+    <a href="https://www.google.com/maps/place/Kantor+Kelurahan+Kedungrejo/@-7.3520119,112.7333849,19z/data=!4m6!3m5!1s0x2dd7e5d13b8283e5:0x4b84de73d05bc745!8m2!3d-7.3520117!4d112.7337351!16s%2Fg%2F11sw36k9g1" target="_blank" rel="noopener"><img src="foto/maps_kedungrejo.jpg" alt="Lokasi Desa Kedungrejo di Google Maps" style="width:140px;height:140px;object-fit:cover;border-radius:20px;border:9px solid var(--card);outline:2px solid var(--line);box-shadow:var(--sh);display:block"></a>
+    <div><h2 style="margin-bottom:6px">Terbantu? Kasih ulasan</h2>
+      <p class="mut" style="margin:0">Klik gambar atau tombol di bawah untuk membuka Google Maps untuk menilai layanan Desa Kedungrejo.</p>
+      <div class="stars" id="stars" role="group" aria-label="Beri bintang"></div>
+      <p class="mut" id="rt" role="status" style="margin:-8px 0 16px;min-height:22px;font-size:14px"></p>
+      <label for="ut">Tulis ulasan kamu</label>
+      <textarea id="ut" rows="3" maxlength="500" placeholder="Ceritakan pengalaman kamu dengan layanan desa"></textarea>
+      <div style="height:12px"></div>
+      <a id="gl" class="btn b-p" onclick="return ulas(event)" href="https://www.google.com/maps/place/Kantor+Kelurahan+Kedungrejo/@-7.3520119,112.7333849,19z/data=!4m6!3m5!1s0x2dd7e5d13b8283e5:0x4b84de73d05bc745!8m2!3d-7.3520117!4d112.7337351!16s%2Fg%2F11sw36k9g1" target="_blank" rel="noopener">Kirim ulasan & buka Google Maps</a>
+  </div></div>
+  <div class="card" style="margin-top:16px">
+    <h2 style="margin-top:0">Ulasan warga</h2>
+    <div id="ulist"></div>
+  </div>
+</div></div>
+<footer class="site-footer">
+  <div class="sf-in">
+    <div class="sf-grid">
+      <div>
+        <div class="sf-brand">KEDUVA</div>
+        <p class="sf-desc">Portal layanan administrasi surat, chatbot informasi, layanan pengaduan, dan ulasan warga Desa Kedungrejo, Kecamatan Waru, Kabupaten Sidoarjo.</p>
+        <span class="sf-pill">Cepat, Transparan &amp; Dekat Warga</span>
+      </div>
+      <div>
+        <h3>Informasi Layanan</h3>
+        <ul class="sf-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Kantor Desa Kedungrejo, Kec. Waru, Kab. Sidoarjo</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Senin &ndash; Jumat, 08.00 &ndash; 15.00 WIB</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Tutup pada Sabtu, Minggu &amp; Hari Libur Nasional</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-bot">
+      <p class="sf-copy">&copy; 2026 Pemerintah Desa Kedungrejo, Kec. Waru, Sidoarjo. Platform KEDUVA.</p>
+      <nav class="sf-links" aria-label="Navigasi footer">
+        <a href="index.html#home">Beranda</a>
+        <a href="index.html#profil">Profil Desa</a>
+        <a href="index.html#chatbot">Chatbot</a>
+        <a href="index.html#pengaduan">Pengaduan</a>
+        <a href="index.html#ulasan">Ulasan</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</div>
+<div class="toast hide" id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="warga.js"></script>
+<script src="api-panel.js"></script>
+</body>
+</html>
